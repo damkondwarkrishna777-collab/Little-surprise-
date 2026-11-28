@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Sky Full of Dreams 🌌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#87CEEB;--soft:#BDE0FE;--white:#fff;--pink:#FFB6D5;--lav:#E6E6FA;--purple:#CDB4DB;--ink:#2b3a67;
+--hand:'Caveat','Segoe Script',cursive;--body:'Quicksand','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:linear-gradient(180deg,var(--sky),var(--soft) 30%,var(--lav) 65%,var(--purple));background-attachment:fixed;overflow-x:hidden;line-height:1.6}
+body.lock{overflow:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.glass{background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 35px rgba(135,206,235,.35);border-radius:24px}
+.btn{font:700 1rem var(--body);min-height:52px;padding:14px 28px;border:0;border-radius:40px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f78fb9,#87CEEB);box-shadow:0 0 22px rgba(255,182,213,.9),0 6px 18px rgba(135,206,235,.6);animation:pulse 2.4s infinite;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:rgba(255,255,255,.8);color:var(--ink);animation:none;box-shadow:0 4px 14px rgba(135,206,235,.5)}
+@keyframes pulse{50%{box-shadow:0 0 38px rgba(255,182,213,1),0 6px 24px rgba(135,206,235,.8)}}
+h2{font:700 clamp(1.7rem,6vw,2.8rem)/1.2 var(--hand);text-align:center;padding:0 12px}
+.sub{text-align:center;max-width:560px;margin:8px auto 28px;padding:0 16px}
+section{position:relative;z-index:1;padding:80px 16px 40px;max-width:1150px;margin:auto}
+
+/* loader + welcome */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(#87CEEB,#fff);transition:opacity .8s}
+#loader span{font-size:3rem;animation:spin 1.6s infinite linear;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+#welcome{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(160deg,#87CEEB,#BDE0FE 55%,#fff 90%,#FFB6D5);background-size:200% 200%;animation:grad 12s ease infinite;transition:opacity 1s,transform 1s;overflow:hidden}
+@keyframes grad{50%{background-position:100% 100%}}
+#welcome.out{opacity:0;transform:scale(1.15);pointer-events:none}
+.cloud{position:absolute;width:260px;height:70px;background:#fff;border-radius:60px;opacity:.75;filter:blur(3px);animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:100px;height:100px;top:-45px;left:35px}.cloud:after{width:80px;height:80px;top:-30px;left:120px}
+@keyframes drift{from{transform:translateX(-320px)}to{transform:translateX(120vw)}}
+#welcome h1{font:700 clamp(3rem,13vw,6rem)/1 var(--hand);color:#fff;text-shadow:0 0 24px #fff,0 4px 20px rgba(255,150,200,.9);animation:rise 1.4s both}
+#welcome h3{font:600 clamp(1.1rem,4.5vw,1.6rem) var(--hand);margin:14px 0;color:var(--ink);animation:rise 1.4s .5s both}
+#welcome p{max-width:480px;margin-bottom:28px;animation:rise 1.4s 1s both}
+#welcome .btn{animation:rise 1.4s 1.5s both,pulse 2.4s 3s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.9)}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));transform:translateY(-110%);transition:transform .7s;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.show{transform:none}
+nav b{font:700 1.5rem var(--hand)}
+nav .links{display:flex;gap:6px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:20px}
+nav a:hover{background:rgba(255,182,213,.5)}
+#menu{display:none;background:none;border:0;font-size:1.7rem;min-width:48px;min-height:48px;cursor:pointer}
+#mus{border:0;background:rgba(255,255,255,.8);border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer}
+@media(max-width:720px){#menu{display:block}nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.92);padding:10px;max-height:0;overflow:hidden;padding:0 10px;transition:max-height .4s}
+nav .links.open{max-height:360px;padding:10px}}
+
+/* hero text */
+#hero{padding-top:120px;text-align:center}
+#hero .big{font-size:4rem;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{overflow:hidden;position:relative;transition:transform .35s,box-shadow .35s;border:2px solid rgba(255,255,255,.8)}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 30px rgba(255,182,213,.9),0 0 0 2px var(--pink)}
+.ph{height:190px;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.1)}
+.ph .em{position:absolute;inset:0;display:grid;place-items:center;font-size:3.4rem;opacity:.85}
+.card .in{padding:16px}
+.card h3{font:700 1.5rem var(--hand)}
+.card small{font-weight:700;opacity:.75}
+.card p{font-size:.92rem;margin:6px 0 12px}
+.heart{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:1.4rem;cursor:pointer;z-index:2;transition:transform .2s}
+.heart.on{transform:scale(1.15);box-shadow:0 0 18px var(--pink)}
+.card .btn{min-height:46px;padding:10px 22px;font-size:.92rem}
+
+/* detail */
+#detail{position:fixed;inset:0;z-index:70;display:none;color:#fff;overflow-y:auto}
+#detail.open{display:block}
+.layer{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s}
+.layer.on{opacity:1}
+#detail:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(20,30,70,.35),rgba(20,20,60,.8));z-index:1}
+#dc{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 20px 40px;max-width:720px;margin:auto;transition:opacity .5s}
+#dc h2{text-align:left;padding:0;text-shadow:0 0 20px rgba(135,206,235,.9);font-size:clamp(2.2rem,9vw,3.8rem)}
+#dc .loc{font:700 1.5rem var(--hand);color:var(--pink)}
+#dc .fact{margin:16px 0;padding:14px 18px;background:rgba(255,255,255,.18);border-radius:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#dc .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* gallery */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px}
+.strip .g{flex:0 0 78%;max-width:380px;scroll-snap-align:center;height:260px;border-radius:22px;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 0 24px rgba(205,180,219,.9)}
+.g img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.g .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;color:#fff;font:700 1.25rem var(--hand);background:linear-gradient(transparent,rgba(30,30,80,.75))}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(15,20,50,.95);display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;touch-action:pan-y}
+#lb.open{display:flex}
+#lbimg{width:100%;max-width:1000px;height:70vh;background-size:contain;background-repeat:no-repeat;background-position:center;transition:opacity .4s;border-radius:12px}
+#lbcap{font:700 1.6rem var(--hand);margin-top:12px;text-align:center;padding:0 16px;text-shadow:0 0 14px var(--sky)}
+.nb{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:1.6rem;cursor:pointer}
+#lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:1.4rem;cursor:pointer}
+
+/* wishlist */
+#wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.wi{padding:14px;text-align:center}
+.wi span{font-size:2rem}.wi b{display:block;font:700 1.4rem var(--hand)}
+.empty{text-align:center;padding:30px 16px}
+
+/* gift */
+#giftsec{text-align:center}
+#giftwrap{perspective:900px;height:260px;display:grid;place-items:center;margin:20px 0}
+.box{position:relative;width:130px;height:130px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(30deg);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-14px}}
+.box .f,.lid .f{position:absolute;width:130px;height:130px;background:#fff;border:2px solid #f5dce8}
+.box .f.a{transform:translateZ(65px)}.box .f.b{transform:rotateY(90deg) translateZ(65px);background:#fbeaf2}
+.box .f.c{transform:rotateY(180deg) translateZ(65px)}.box .f.d{transform:rotateY(-90deg) translateZ(65px);background:#fbeaf2}
+.box .f.a:after,.lid .f.t:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:var(--pink)}
+.box .f.b:after,.box .f.d:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:var(--pink)}
+.lid{position:absolute;top:-24px;left:0;width:130px;height:130px;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,-.6,.4,1.4);transform-origin:left center}
+.lid .f{height:30px}
+.lid .f.t{height:130px;transform:rotateX(90deg) translateZ(15px);top:0;background:#fff;position:absolute}
+.lid .f.a{transform:translateZ(65px)}.lid .f.b{transform:rotateY(90deg) translateZ(65px);background:#fbeaf2}
+.lid .f.c{transform:rotateY(180deg) translateZ(65px)}.lid .f.d{transform:rotateY(-90deg) translateZ(65px);background:#fbeaf2}
+.opened .lid{transform:translateY(-110px) rotateZ(-40deg)}
+.bow{position:absolute;top:-52px;left:50%;margin-left:-20px;font-size:2.4rem;transform:translateZ(65px)}
+#giftsec.opened{background:radial-gradient(circle at 50% 30%,rgba(255,182,213,.7),rgba(135,206,235,.4) 60%,transparent 80%)}
+#msg{display:none;margin:30px auto 0;max-width:640px;padding:28px 22px;text-align:left}
+#msg.show{display:block;animation:rise 1.2s both}
+#msg h3{font:700 clamp(1.8rem,7vw,2.6rem) var(--hand);text-align:center;margin-bottom:12px;text-shadow:0 0 18px var(--pink)}
+#msg p{font:500 clamp(1.3rem,5vw,1.65rem)/1.35 var(--hand);margin:12px 0;opacity:0}
+#msg.show p{animation:fadein 1.2s forwards}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#end{text-align:center;margin-top:26px;opacity:0}
+#end b{display:block;font:700 clamp(1.1rem,4.4vw,1.5rem) var(--body);letter-spacing:.5px}
+#end span{display:block;font:700 clamp(1.8rem,7vw,2.6rem) var(--hand);margin-top:8px;color:#e0679b;text-shadow:0 0 16px #fff}
+#msg.show #end{animation:fadein 1.5s 9s forwards}
+
+footer{position:relative;z-index:1;text-align:center;padding:50px 16px 60px;font:700 1.5rem var(--hand);background:linear-gradient(transparent,rgba(255,182,213,.45))}
+footer small{display:block;font:600 .9rem var(--body);opacity:.7;margin-top:6px}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;width:52px;height:52px;border-radius:50%;border:0;font-size:1.3rem;color:#fff;background:linear-gradient(135deg,#f78fb9,#87CEEB);box-shadow:0 0 18px var(--pink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+#top.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);z-index:120;padding:14px 22px;max-width:90%;text-align:center;font-weight:700;border-radius:30px;background:rgba(255,255,255,.95);box-shadow:0 0 28px var(--pink);opacity:0;transition:.5s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.fh{position:fixed;z-index:60;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.sp{position:fixed;z-index:130;pointer-events:none;width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff,var(--pink));animation:sp .8s forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="loader"><span>✨</span></div>
+
+<div id="welcome">
+  <div class="cloud" style="top:12%;animation-duration:38s"></div>
+  <div class="cloud" style="top:68%;animation-duration:52s;animation-delay:-20s;transform:scale(1.3)"></div>
+  <div class="cloud" style="top:38%;animation-duration:64s;animation-delay:-40s;opacity:.5"></div>
+  <h1>Hey Gauriiii! 🩷</h1>
+  <h3>Welcome to your little world of dreams...</h3>
+  <p>Some dreams are too beautiful to stay just dreams. So today, let’s travel around the world through magical lights. ✨</p>
+  <button class="btn" id="enter">LET’S EXPLORE YOUR DREAM 🌍</button>
+</div>
+
+<nav id="nav">
+  <b>Sky Full of Dreams 🌌</b>
+  <div class="links" id="links">
+    <a href="#world">World</a><a href="#gallery">Gallery</a><a href="#wish">Wishlist</a><a href="#giftsec">Surprise</a>
+  </div>
+  <div style="display:flex;gap:4px;align-items:center"><button id="mus" aria-label="Toggle music">🔇</button><button id="menu" aria-label="Menu">☰</button></div>
+</nav>
+
+<main>
+<section id="hero">
+  <div class="big">🌌</div>
+  <h2>A Sky Full of Dreams</h2>
+  <p class="sub">Created especially for Gauri 🩷 Scroll down and let the lights take you somewhere beautiful.</p>
+</section>
+
+<section id="world">
+  <h2>One Girl, A Thousand Beautiful Skies 🌌</h2>
+  <p class="sub">Choose your dream destination and discover the magical lights of the world.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="gallery">
+  <h2>Imagine Yourself Under This Sky ✨</h2>
+  <p class="sub">Tap any picture to see it full screen. Swipe to travel on.</p>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section id="wish">
+  <h2>One Day, These Dreams Will Come True 🩷</h2>
+  <p class="sub">Tap the heart on any destination to save it here.</p>
+  <div id="wl"></div>
+</section>
+
+<section id="giftsec">
+  <h2>Wait Gauriiii... One More Little Surprise For You! 🎁</h2>
+  <div id="giftwrap"><div class="box" id="box">
+    <div class="f a"></div><div class="f b"></div><div class="f c"></div><div class="f d"></div>
+    <div class="lid"><div class="f t"></div><div class="f a"></div><div class="f b"></div><div class="f c"></div><div class="f d"></div><div class="bow">🎀</div></div>
+  </div></div>
+  <button class="btn" id="open">OPEN YOUR LITTLE SURPRISE 💗</button>
+  <div id="msg" class="glass">
+    <h3>Krishna’s Little Gift For You 🎁</h3>
+    <p style="animation-delay:.6s">Because you love these beautiful sky lights so much, don’t you?</p>
+    <p style="animation-delay:1.8s">And seeing these magical lights in different countries is one of your dreams, right?</p>
+    <p style="animation-delay:3s">So, this little surprise is specially created just for you.</p>
+    <p style="animation-delay:4.2s">I may not be able to take you around the world today, but I wanted to bring a little piece of your dream closer to you.</p>
+    <p style="animation-delay:5.4s">May your dreams shine as beautifully as these magical lights.</p>
+    <p style="animation-delay:6.6s">Always stay happy, keep smiling, and keep dreaming.</p>
+    <p style="animation-delay:7.8s">May your life always be as beautiful, colourful, and magical as these lights. 🩷✨</p>
+    <div id="end"><b>KRISHNA MADE THIS LITTLE GIFT JUST FOR YOU ❤️</b><span>Always keep smiling, Gauriiii! 🩷</span></div>
+  </div>
+</section>
+</main>
+
+<footer>Made with love, just for Gauri 🩷<small>A little gift from Krishna ❤️</small></footer>
+
+<div id="detail" role="dialog" aria-modal="true"><div class="layer" id="l0"></div><div class="layer" id="l1"></div><div id="dc"></div></div>
+<div id="lb"><button id="lbx" aria-label="Close">✕</button><button class="nb" id="pv" style="left:10px" aria-label="Previous">‹</button><div id="lbimg"></div><div id="lbcap"></div><button class="nb" id="nx" style="right:10px" aria-label="Next">›</button></div>
+<button id="top" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var W="https://commons.wikimedia.org/wiki/Special:FilePath/";
+function wm(n){return W+encodeURIComponent(n)+"?width=1000"}
+var D=[
+{id:"fi",f:"🇫🇮",n:"Finland",loc:"Lapland",ex:"Northern Lights / Aurora Borealis",img:wm("Aurora borealis over Lapland.jpg"),g:"linear-gradient(160deg,#0b3d3a,#2ecc9a 55%,#1b2a5e)",em:"🌌",d:"Under the Arctic hush of Lapland, green ribbons of aurora ripple across the snow-lit night.",fact:"Lapland can see the Northern Lights on around 200 nights a year."},
+{id:"is",f:"🇮🇸",n:"Iceland",loc:"Reykjavik / Icelandic countryside",ex:"Magical Green and Purple Aurora",img:wm("Aurora Borealis in Iceland.jpg"),g:"linear-gradient(160deg,#1b1a55,#7b4fbf 55%,#2ecc9a)",em:"💜",d:"Green and purple light swirls above black lava fields and quiet Icelandic farms.",fact:"Iceland sits just below the Arctic Circle, yet its aurora season runs from September to April."},
+{id:"no",f:"🇳🇴",n:"Norway",loc:"Tromsø",ex:"Dancing Northern Lights",img:wm("Aurora borealis Tromsø.jpg"),g:"linear-gradient(160deg,#0d2b52,#3ab0d8 55%,#8be0b0)",em:"✨",d:"In Tromsø, the sky itself seems to dance over fjords and snowy peaks.",fact:"Tromsø is nicknamed the “Gateway to the Arctic” and sits about 350 km north of the Arctic Circle."},
+{id:"ch",f:"🇨🇭",n:"Switzerland",loc:"Swiss Alps",ex:"Beautiful Alpine Night Skies",img:wm("Matterhorn at night.jpg"),g:"linear-gradient(160deg,#10204a,#6e8fd6 55%,#e6e6fa)",em:"🏔️",d:"Snow-covered peaks glow softly under a sky packed with stars.",fact:"The Matterhorn rises to 4,478 metres and is one of the most photographed mountains on Earth."},
+{id:"jp",f:"🇯🇵",n:"Japan",loc:"Tokyo",ex:"Magical City Lights",img:wm("Tokyo Skyline night.jpg"),g:"linear-gradient(160deg,#2a1450,#e0679b 55%,#87CEEB)",em:"🌃",d:"Tokyo shimmers in pink, blue and gold, a city that never stops sparkling.",fact:"Tokyo Skytree stands 634 metres tall and is lit in changing colours every night."},
+{id:"fr",f:"🇫🇷",n:"France",loc:"Paris",ex:"Romantic Eiffel Tower Lights",img:wm("Tour Eiffel Wikimedia Commons.jpg"),g:"linear-gradient(160deg,#1f1a4d,#f0b35a 60%,#ffb6d5)",em:"🗼",d:"Every evening the Eiffel Tower wakes up in golden light, and Paris turns into a love story.",fact:"The tower sparkles for five minutes at the top of every hour after dark."},
+{id:"it",f:"🇮🇹",n:"Italy",loc:"Florence",ex:"Beautiful Romantic Night Lights",img:wm("Florence at night.jpg"),g:"linear-gradient(160deg,#3b1f4e,#d98a5a 55%,#ffb6d5)",em:"🌙",d:"Lamplight on the Arno and the glowing Duomo make Florence feel like a painting.",fact:"Florence’s Ponte Vecchio has stood on the Arno since medieval times."},
+{id:"ae",f:"🇦🇪",n:"Dubai",loc:"Downtown Dubai",ex:"Stunning Glowing Skyline",img:wm("Burj Khalifa at night.jpg"),g:"linear-gradient(160deg,#101a40,#4a7fd0 55%,#f4c26a)",em:"🏙️",d:"The Burj Khalifa and the fountains light up a skyline that looks like the future.",fact:"The Burj Khalifa is the world’s tallest building at about 828 metres."},
+{id:"ca",f:"🇨🇦",n:"Canada",loc:"Yellowknife",ex:"Beautiful Northern Lights",img:wm("Aurora borealis Yellowknife.jpg"),g:"linear-gradient(160deg,#0a2a3a,#3ad0a0 55%,#7b4fbf)",em:"🌠",d:"Over frozen lakes in Yellowknife, the aurora spreads from horizon to horizon.",fact:"Yellowknife has clear skies so often that it is called the aurora capital of North America."},
+{id:"nz",f:"🇳🇿",n:"New Zealand",loc:"Lake Tekapo",ex:"Magical Starry Night Sky",img:wm("Lake Tekapo night sky.jpg"),g:"linear-gradient(160deg,#0a1440,#4a6fd0 55%,#cdb4db)",em:"⭐",d:"Lake Tekapo lies inside a Dark Sky Reserve, where the Milky Way glows above turquoise water.",fact:"The Aoraki Mackenzie Dark Sky Reserve is one of the largest of its kind in the world."}
+];
+var GAL=[
+{i:0,c:"Green Northern Lights in Finland"},{i:1,c:"Purple Aurora in Iceland"},{i:2,c:"Magical Arctic skies in Norway"},
+{i:3,c:"Snow-covered Swiss mountains at night"},{i:4,c:"Tokyo’s glowing skyline"},{i:5,c:"The Eiffel Tower lit up at night"},{i:9,c:"Starry skies over New Zealand"}];
+var $=function(s){return document.querySelector(s)};
+var saved=[];
+try{saved=JSON.parse(localStorage.getItem("gauriWish")||"[]")}catch(e){saved=[]}
+function persist(){try{localStorage.setItem("gauriWish",JSON.stringify(saved))}catch(e){}}
+
+/* image with graceful fallback: gradient stays visible if photo fails */
+function mkImg(c,src,alt){var im=new Image();im.alt=alt;im.loading="lazy";im.referrerPolicy="no-referrer";im.onerror=function(){im.remove()};im.src=src;c.appendChild(im)}
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},3200)}
+function hearts(n,x,y,spread){for(var i=0;i<n;i++){var h=document.createElement("div");h.className="fh";h.textContent=["🩷","💗","💖","✨"][i%4];
+h.style.left=(x+(Math.random()-.5)*(spread||60))+"px";h.style.top=y+"px";h.style.fontSize=(16+Math.random()*22)+"px";h.style.animationDuration=(3+Math.random()*3)+"s";h.style.animationDelay=(Math.random()*.6)+"s";document.body.appendChild(h);setTimeout(function(h){h.remove()},7000,h)}}
+
+/* cards */
+function buildCards(){var g=$("#grid");g.innerHTML="";D.forEach(function(d,i){
+var c=document.createElement("article");c.className="card glass";
+c.innerHTML='<div class="ph" style="background:'+d.g+'"><span class="em">'+d.em+'</span></div><button class="heart" aria-label="Save '+d.n+'">🤍</button><div class="in"><h3>'+d.f+' '+d.n+'</h3><small>'+d.loc+'</small><p>'+d.ex+'. '+d.d+'</p><button class="btn alt">Explore ✨</button></div>';
+mkImg(c.querySelector(".ph"),d.img,d.n+" — "+d.loc);
+c.querySelector(".heart").onclick=function(e){e.stopPropagation();toggle(d.id,e.clientX,e.clientY)};
+c.querySelector(".btn").onclick=function(){openDetail(i)};
+c.querySelector(".ph").onclick=function(){openDetail(i)};
+g.appendChild(c)});syncHearts()}
+function toggle(id,x,y){var k=saved.indexOf(id);if(k>-1){saved.splice(k,1);toast("Removed from your wishlist.")}else{saved.push(id);hearts(8,x||innerWidth/2,y||innerHeight*.7);toast("Every beautiful dream deserves a chance to come true. ✨")}
+persist();syncHearts();renderWish()}
+function syncHearts(){document.querySelectorAll(".card").forEach(function(c,i){var on=saved.indexOf(D[i].id)>-1,h=c.querySelector(".heart");h.textContent=on?"💗":"🤍";h.classList.toggle("on",on)});var dh=$("#dh");if(dh&&cur>-1){var o=saved.indexOf(D[cur].id)>-1;dh.textContent=o?"💗 Saved to wishlist":"🤍 Save to wishlist"}}
+function renderWish(){var w=$("#wl");if(!saved.length){w.innerHTML='<div class="empty glass" style="grid-column:1/-1">Your wishlist is waiting for its first dream. Tap a 🤍 above ✨</div>';return}
+w.innerHTML="";saved.forEach(function(id){var d=D.filter(function(x){return x.id===id})[0];if(!d)return;var e=document.createElement("div");e.className="wi glass";e.innerHTML="<span>"+d.f+"</span><b>"+d.n+"</b><small>"+d.loc+"</small><br><button class='btn alt' style='min-height:44px;padding:8px 18px;margin-top:8px'>Remove 💔</button>";
+e.querySelector("button").onclick=function(ev){toggle(id,ev.clientX,ev.clientY)};w.appendChild(e)})}
+
+/* detail with crossfade */
+var cur=-1,lay=0;
+function showDest(i){cur=i;var d=D[i];var a=$("#l"+lay),b=$("#l"+(1-lay));lay=1-lay;
+var n=$("#l"+lay);n.style.background=d.g;n.style.backgroundSize="cover";
+var t=new Image();t.onload=function(){n.style.backgroundImage="url('"+d.img+"')";n.style.backgroundSize="cover";n.style.backgroundPosition="center"};t.onerror=function(){};t.referrerPolicy="no-referrer";t.src=d.img;
+n.classList.add("on");a.classList.remove("on");
+var dc=$("#dc");dc.style.opacity=0;setTimeout(function(){
+dc.innerHTML='<div style="font-size:3.5rem">'+d.f+'</div><h2>'+d.n+'</h2><div class="loc">'+d.loc+'</div><p style="font-weight:700;margin:6px 0">'+d.ex+'</p><p>'+d.d+'</p><div class="fact">🌟 <b>Did you know?</b> '+d.fact+'</div><div class="row"><button class="btn" id="dn">Explore Another Country 🌍</button><button class="btn alt" id="dh"></button><button class="btn alt" id="db">Back to World</button></div>';
+$("#dn").onclick=function(){showDest((cur+1)%D.length)};
+$("#dh").onclick=function(e){toggle(d.id,e.clientX,e.clientY)};
+$("#db").onclick=closeDetail;dc.style.opacity=1;syncHearts();$("#detail").scrollTop=0},450)}
+function openDetail(i){$("#detail").classList.add("open");document.body.classList.add("lock");showDest(i)}
+function closeDetail(){$("#detail").classList.remove("open");document.body.classList.remove("lock");$("#l0").classList.remove("on");$("#l1").classList.remove("on");cur=-1;$("#world").scrollIntoView()}
+
+/* gallery + lightbox */
+var gi=0;
+function buildGallery(){var s=$("#strip");GAL.forEach(function(x,k){var e=document.createElement("div");e.className="g";e.style.background=D[x.i].g;e.innerHTML='<div class="cap">'+x.c+'</div>';mkImg(e,D[x.i].img,x.c);e.insertBefore(e.querySelector("img")||document.createTextNode(""),e.firstChild);e.onclick=function(){openLb(k)};s.appendChild(e)})}
+function openLb(k){$("#lb").classList.add("open");document.body.classList.add("lock");lb(k)}
+function lb(k){gi=(k+GAL.length)%GAL.length;var d=D[GAL[gi].i],el=$("#lbimg");el.style.opacity=0;setTimeout(function(){el.style.backgroundImage="none";var t=new Image();t.onload=function(){el.style.backgroundImage="url('"+d.img+"')"};t.src=d.img;if(!el.dataset.f)el.textContent="";$("#lbcap").textContent=GAL[gi].c+" "+d.f;el.style.opacity=1},300);el.style.background=d.g;el.style.backgroundRepeat="no-repeat";el.style.backgroundSize="contain"}
+function closeLb(){$("#lb").classList.remove("open");document.body.classList.remove("lock")}
+$("#pv").onclick=function(){lb(gi-1)};$("#nx").onclick=function(){lb(gi+1)};$("#lbx").onclick=closeLb;
+var sx=0;$("#lb").addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+$("#lb").addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)lb(gi+(dx<0?1:-1))});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeLb();if($("#detail").classList.contains("open"))closeDetail()}
+if($("#lb").classList.contains("open")){if(e.key==="ArrowLeft")lb(gi-1);if(e.key==="ArrowRight")lb(gi+1)}});
+
+/* welcome, nav, scroll */
+window.addEventListener("load",function(){setTimeout(function(){var l=$("#loader");l.style.opacity=0;setTimeout(function(){l.remove()},800)},900)});
+$("#enter").onclick=function(e){hearts(14,e.clientX,e.clientY,200);$("#welcome").classList.add("out");setTimeout(function(){$("#welcome").remove();$("#nav").classList.add("show");scrollTo(0,0)},1000)};
+$("#menu").onclick=function(){$("#links").classList.toggle("open")};
+$("#links").onclick=function(){$("#links").classList.remove("open")};
+$("#top").onclick=function(){scrollTo({top:0,behavior:"smooth"})};
+addEventListener("scroll",function(){$("#top").classList.toggle("show",scrollY>600)},{passive:true});
+
+/* gift */
+var done=false;
+$("#open").onclick=function(e){if(done)return;done=true;$("#giftsec").classList.add("opened");$("#box").classList.add("opened");
+var r=$("#box").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+for(var i=0;i<40;i++){var p=document.createElement("div");p.className="sp";var a=Math.random()*6.28,m=80+Math.random()*180;p.style.left=cx+"px";p.style.top=cy+"px";p.style.setProperty("--x",Math.cos(a)*m+"px");p.style.setProperty("--y",Math.sin(a)*m+"px");p.style.width=p.style.height=(6+Math.random()*10)+"px";document.body.appendChild(p);setTimeout(function(p){p.remove()},900,p)}
+hearts(26,cx,cy+60,300);var iv=setInterval(function(){hearts(4,Math.random()*innerWidth,innerHeight)},900);setTimeout(function(){clearInterval(iv)},14000);boost=1;
+e.target.style.display="none";setTimeout(function(){$("#msg").classList.add("show");$("#msg").scrollIntoView({behavior:"smooth",block:"center"})},1200)};
+
+/* sparkles on touch */
+addEventListener("pointerdown",function(e){for(var i=0;i<6;i++){var p=document.createElement("div");p.className="sp";p.style.left=e.clientX+"px";p.style.top=e.clientY+"px";var a=Math.random()*6.28,m=20+Math.random()*40;p.style.setProperty("--x",Math.cos(a)*m+"px");p.style.setProperty("--y",Math.sin(a)*m+"px");document.body.appendChild(p);setTimeout(function(p){p.remove()},850,p)}},{passive:true});
+
+/* stars + soft glow canvas */
+var cv=$("#fx"),cx=cv.getContext("2d"),S=[],boost=0;
+function rs(){cv.width=innerWidth;cv.height=innerHeight;S=[];var n=Math.min(110,Math.floor(innerWidth*innerHeight/9000));for(var i=0;i<n;i++)S.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,p:Math.random()*6.28,s:.01+Math.random()*.03,k:Math.random()<.3})}
+rs();addEventListener("resize",rs);
+(function loop(t){cx.clearRect(0,0,cv.width,cv.height);S.forEach(function(s){s.p+=s.s;var a=.35+.45*Math.sin(s.p);cx.beginPath();cx.fillStyle=s.k?"rgba(255,182,213,"+a+")":"rgba(255,255,255,"+a+")";cx.shadowColor=s.k?"#FFB6D5":"#fff";cx.shadowBlur=8;cx.arc(s.x,s.y,s.r*(boost?1.4:1),0,6.28);cx.fill()});requestAnimationFrame(loop)})();
+/* ambient floating hearts */
+setInterval(function(){if(document.hidden||$("#detail").classList.contains("open"))return;hearts(1,Math.random()*innerWidth,innerHeight)},2600);
+
+/* optional music — starts only on click; soft synthesized chimes, no external file */
+var ac=null,mi=null,playing=false;
+function note(f){if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.08,ac.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.8);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.9)}
+var sc=[523.25,659.25,783.99,880,1046.5,783.99,659.25,587.33],ni=0;
+$("#mus").onclick=function(){try{if(!playing){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();mi=setInterval(function(){note(sc[ni++%sc.length])},650);playing=true;this.textContent="🎵";toast("Music on 🎶")}else{clearInterval(mi);playing=false;this.textContent="🔇";toast("Music muted")}}catch(e){toast("Music isn’t supported on this device.")}};
+
+buildCards();buildGallery();renderWish();
+})();
+</script>
+</body>
+</html>
